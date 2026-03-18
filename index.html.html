@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perspectiva de Género – Filosofía del Derecho</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep: #1a0a2e;
+  --purple: #6b2fa0;
+  --violet: #9b4dca;
+  --lavender: #c084fc;
+  --blush: #f0d6ff;
+  --teal: #0d9488;
+  --teal-light: #99f6e4;
+  --gold: #d4a017;
+  --gold-light: #fde68a;
+  --cream: #fdf8f0;
+  --warm: #fff7ed;
+}
+
+body {
+  background: #0f0520;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px 60px;
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+}
+
+.infographic {
+  width: 820px;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(107,47,160,0.5), 0 0 0 1px rgba(192,132,252,0.2);
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--deep);
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.header-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(107,47,160,0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 20% 30%, rgba(13,148,136,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 10%, rgba(212,160,23,0.15) 0%, transparent 50%);
+}
+
+/* Animated orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: float 8s ease-in-out infinite;
+}
+.orb1 { width:300px; height:300px; background:rgba(107,47,160,0.35); top:-80px; right:-60px; animation-delay:0s; }
+.orb2 { width:200px; height:200px; background:rgba(13,148,136,0.25); bottom:-40px; left:40px; animation-delay:-3s; }
+.orb3 { width:150px; height:150px; background:rgba(212,160,23,0.2); top:20px; left:200px; animation-delay:-5s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+/* Decorative grid lines */
+.grid-lines {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(192,132,252,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192,132,252,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  padding: 32px 48px 36px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.course-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.course-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 12px var(--teal);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 8px var(--teal); }
+  50% { box-shadow: 0 0 20px var(--teal), 0 0 40px rgba(13,148,136,0.3); }
+}
+.course-text {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  font-weight: 500;
+}
+
+.header-right-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.pill {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.pill-gold {
+  background: rgba(212,160,23,0.15);
+  border: 1px solid rgba(212,160,23,0.4);
+  color: var(--gold-light);
+}
+.pill-purple {
+  background: rgba(107,47,160,0.3);
+  border: 1px solid rgba(192,132,252,0.3);
+  color: var(--lavender);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 6px;
+  letter-spacing: -1px;
+}
+.hero-title .accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--lavender);
+  display: block;
+}
+.hero-title .accent2 {
+  background: linear-gradient(135deg, var(--lavender), var(--teal-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(192,132,252,0.7);
+  font-weight: 300;
+  margin-bottom: 20px;
+  margin-left: 4px;
+}
+
+.hero-desc {
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+  max-width: 580px;
+  font-weight: 300;
+  border-left: 2px solid rgba(192,132,252,0.4);
+  padding-left: 16px;
+}
+
+/* Decorative circles top-right */
+.deco-circles {
+  position: absolute;
+  right: 48px; bottom: 20px;
+  opacity: 0.12;
+}
+
+/* ── DEFINITION BAND ── */
+.def-band {
+  background: linear-gradient(135deg, var(--purple) 0%, #4a1a7a 50%, #2d6b6b 100%);
+  padding: 24px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.def-band::before {
+  content: '"';
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 180px;
+  color: rgba(255,255,255,0.05);
+  top: -40px; left: 30px;
+  line-height: 1;
+}
+.def-band p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.8;
+  font-weight: 300;
+  position: relative;
+  z-index: 1;
+}
+.def-band strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── BODY ── */
+.body {
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(107,47,160,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(13,148,136,0.05) 0%, transparent 40%);
+}
+
+/* ── TWO CONCEPTS ── */
+.concepts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.concept {
+  padding: 32px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.concept::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.concept-formal {
+  background: #f8f4ff;
+  border-right: 1px solid rgba(107,47,160,0.12);
+}
+.concept-sustantiva {
+  background: #f0fdf9;
+}
+
+.concept-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+  display: block;
+  opacity: 0.08;
+  position: absolute;
+  right: 20px; top: 10px;
+}
+.concept-formal .concept-num { color: var(--purple); }
+.concept-sustantiva .concept-num { color: var(--teal); }
+
+.concept-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.concept-formal .concept-icon {
+  background: linear-gradient(135deg, rgba(107,47,160,0.15), rgba(107,47,160,0.05));
+  border: 1px solid rgba(107,47,160,0.2);
+}
+.concept-sustantiva .concept-icon {
+  background: linear-gradient(135deg, rgba(13,148,136,0.15), rgba(13,148,136,0.05));
+  border: 1px solid rgba(13,148,136,0.2);
+}
+.concept-icon svg { width: 22px; height: 22px; }
+
+.concept-tag {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+.concept-formal .concept-tag { color: var(--purple); }
+.concept-sustantiva .concept-tag { color: var(--teal); }
+
+.concept h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--deep);
+}
+.concept p {
+  font-size: 13px;
+  color: #5a5070;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* VS divider */
+.vs-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48px;
+  position: relative;
+}
+.vs-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(107,47,160,0.3), rgba(107,47,160,0.3), transparent);
+}
+.vs-badge {
+  padding: 6px 18px;
+  background: linear-gradient(135deg, var(--purple), var(--teal));
+  color: white;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  border-radius: 20px;
+  margin: 0 16px;
+  box-shadow: 0 4px 20px rgba(107,47,160,0.3);
+}
+
+/* ── EXAMPLE ── */
+.example-wrap {
+  padding: 32px 48px;
+  border-top: 1px solid rgba(107,47,160,0.1);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.section-label-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212,160,23,0.4), transparent);
+}
+.section-label span {
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.example-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  color: var(--deep);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.example-title span {
+  color: var(--purple);
+  font-style: italic;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.compare-card {
+  padding: 20px 22px;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.compare-card.without {
+  background: #fff;
+  border: 1px solid #e0d8ec;
+  border-top: 3px solid #9b9080;
+}
+.compare-card.with {
+  background: linear-gradient(135deg, #faf5ff 0%, #f0fdf9 100%);
+  border: 1px solid rgba(107,47,160,0.2);
+  border-top: 3px solid var(--violet);
+  box-shadow: 0 8px 30px rgba(107,47,160,0.08);
+}
+
+.compare-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 80px; height: 80px;
+  border-radius: 0 0 0 80px;
+  opacity: 0.06;
+}
+.compare-card.without::before { background: #9b9080; }
+.compare-card.with::before { background: var(--violet); }
+
+.compare-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.compare-card.without .compare-label { color: #9b9080; }
+.compare-card.with .compare-label { color: var(--violet); }
+
+.compare-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.compare-card.without .compare-dot { background: #9b9080; }
+.compare-card.with .compare-dot {
+  background: var(--violet);
+  box-shadow: 0 0 8px rgba(155,77,202,0.5);
+}
+
+.compare-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #4a3d5a;
+  font-weight: 300;
+}
+
+/* ── OBJECTIVE ── */
+.objective-wrap {
+  padding: 0 48px 36px;
+}
+
+.objective-card {
+  background: linear-gradient(135deg, var(--deep) 0%, #2d1060 50%, #0d4a44 100%);
+  padding: 28px 32px;
+  border-radius: 4px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(26,10,46,0.3);
+}
+.objective-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(192,132,252,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192,132,252,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.obj-icon-wrap {
+  width: 52px; height: 52px; min-width: 52px;
+  background: linear-gradient(135deg, var(--violet), var(--teal));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(107,47,160,0.4);
+}
+.obj-icon-wrap svg { width: 26px; height: 26px; fill: white; }
+
+.obj-text-wrap { position: relative; z-index: 1; }
+.obj-label {
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.obj-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.8;
+  font-weight: 300;
+}
+.obj-text strong { color: #fff; font-weight: 500; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--deep);
+  padding: 16px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(192,132,252,0.15);
+}
+
+.author-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.author-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+}
+.author-info { line-height: 1.3; }
+.author-name {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.author-sub {
+  font-size: 9.5px;
+  color: rgba(192,132,252,0.6);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-tag {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(192,132,252,0.5);
+  font-weight: 400;
+}
+.footer-gem {
+  color: var(--gold);
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Staggered reveal animations */
+.header-content { animation: fadeUp 0.6s ease 0.1s both; }
+.def-band { animation: fadeUp 0.6s ease 0.2s both; }
+.concepts { animation: fadeUp 0.6s ease 0.3s both; }
+.vs-row { animation: fadeUp 0.6s ease 0.35s both; }
+.example-wrap { animation: fadeUp 0.6s ease 0.4s both; }
+.objective-wrap { animation: fadeUp 0.6s ease 0.5s both; }
+.footer { animation: fadeUp 0.6s ease 0.55s both; }
+</style>
+</head>
+<body>
+<div class="infographic">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-bg"></div>
+    <div class="grid-lines"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="header-content">
+      <div class="header-top">
+        <div class="course-badge">
+          <div class="course-dot"></div>
+          <span class="course-text">Filosofía del Derecho</span>
+        </div>
+        <div class="header-right-tags">
+          <span class="pill pill-gold">Principio Fundamental</span>
+          <span class="pill pill-purple">Ética Jurídica</span>
+        </div>
+      </div>
+
+      <div class="hero-subtitle">Principio jurídico · Interpretación normativa</div>
+      <div class="hero-title">
+        <span>Perspectiva</span>
+        <span class="accent2">de Género</span>
+      </div>
+
+      <p class="hero-desc">
+        Herramienta interpretativa que exige reconocer las desigualdades históricas y estructurales entre hombres y mujeres al momento de aplicar e interpretar el derecho.
+      </p>
+    </div>
+
+    <!-- Decorative SVG -->
+    <svg class="deco-circles" width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;right:40px;bottom:20px;opacity:0.12;">
+      <circle cx="80" cy="80" r="75" stroke="#c084fc" stroke-width="1"/>
+      <circle cx="80" cy="80" r="55" stroke="#99f6e4" stroke-width="1"/>
+      <circle cx="80" cy="80" r="35" stroke="#c084fc" stroke-width="1" stroke-dasharray="4 4"/>
+      <circle cx="80" cy="80" r="12" fill="#c084fc" opacity="0.3"/>
+      <line x1="80" y1="5" x2="80" y2="155" stroke="#c084fc" stroke-width="0.5" opacity="0.4"/>
+      <line x1="5" y1="80" x2="155" y2="80" stroke="#c084fc" stroke-width="0.5" opacity="0.4"/>
+      <line x1="27" y1="27" x2="133" y2="133" stroke="#99f6e4" stroke-width="0.5" opacity="0.3"/>
+      <line x1="133" y1="27" x2="27" y2="133" stroke="#99f6e4" stroke-width="0.5" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <!-- DEFINITION BAND -->
+  <div class="def-band">
+    <p>Consiste en <strong>analizar e interpretar el derecho</strong> tomando en cuenta que hombres y mujeres no parten de las mismas condiciones históricas, sociales y económicas. El operador jurídico debe <strong>visibilizar estas desigualdades</strong> para alcanzar decisiones verdaderamente justas y equitativas.</p>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- Two Concepts -->
+    <div class="concepts">
+      <div class="concept concept-formal">
+        <span class="concept-num">01</span>
+        <div class="concept-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3L4 7v5c0 5.25 3.4 10.14 8 11.36C16.6 22.14 20 17.25 20 12V7l-8-4z" stroke="#6b2fa0" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M9 12l2 2 4-4" stroke="#6b2fa0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="concept-tag">Concepto 01</span>
+        <h3>Igualdad Formal</h3>
+        <p>La ley declara que todos somos iguales ante ella. Es la igualdad <em>escrita</em> en el texto jurídico, sin atender a las diferencias reales que existen entre las personas en la vida cotidiana.</p>
+      </div>
+      <div class="concept concept-sustantiva">
+        <span class="concept-num">02</span>
+        <div class="concept-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="#0d9488" stroke-width="1.5"/>
+            <path d="M12 8v4l3 3" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M7 5.5C8.5 4.5 10.2 4 12 4" stroke="#0d9488" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="concept-tag">Concepto 02</span>
+        <h3>Igualdad Sustantiva</h3>
+        <p>Reconoce que en la realidad existen contextos de poder, dependencia y vulnerabilidad histórica. La perspectiva de género busca esta igualdad <em>real y efectiva</em>, no solo la declarada en el papel.</p>
+      </div>
+    </div>
+
+    <!-- VS row -->
+    <div class="vs-row" style="padding:16px 48px;">
+      <div class="vs-line"></div>
+      <span class="vs-badge">La diferencia importa</span>
+      <div class="vs-line" style="background:linear-gradient(90deg,rgba(13,148,136,0.3),rgba(13,148,136,0.3),transparent);"></div>
+    </div>
+
+    <!-- Example -->
+    <div class="example-wrap">
+      <div class="section-label">
+        <span>Ejemplo práctico · Derecho Penal</span>
+        <div class="section-label-line"></div>
+      </div>
+      <div class="example-title">Caso de <span>Violencia Doméstica</span></div>
+      <div class="compare-grid">
+        <div class="compare-card without">
+          <div class="compare-label">
+            <div class="compare-dot"></div>
+            Sin perspectiva de género
+          </div>
+          <p>Se juzga como una riña entre particulares. Se aplica la pena mínima, ignorando el contexto de poder, dependencia económica y la relación entre las partes involucradas.</p>
+        </div>
+        <div class="compare-card with">
+          <div class="compare-label">
+            <div class="compare-dot"></div>
+            Con perspectiva de género
+          </div>
+          <p>Se analiza el patrón de violencia, la situación de riesgo y la dependencia estructural. Esto puede cambiar la tipificación del delito, la pena y las medidas de protección dictadas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Objective -->
+    <div class="objective-wrap">
+      <div class="objective-card">
+        <div class="obj-icon-wrap">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 2a8 8 0 110 16A8 8 0 0112 4zm0 3a5 5 0 100 10A5 5 0 0012 7zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
+          </svg>
+        </div>
+        <div class="obj-text-wrap">
+          <div class="obj-label">Objetivo del principio</div>
+          <p class="obj-text">Que jueces y operadores jurídicos <strong>visibilicen las desigualdades estructurales de género</strong> para dictar decisiones más justas. No crea privilegios: <strong>equilibra la cancha</strong> para que la justicia llegue de verdad a quienes han sido históricamente desprotegidos por el sistema.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="author-area">
+      <div class="author-avatar">AB</div>
+      <div class="author-info">
+        <div class="author-name">Ashlyn Barrera</div>
+        <div class="author-sub">Filosofía del Derecho</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <span class="footer-gem">✦</span>
+      <span class="footer-tag">Principio Fundamental</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
